@@ -16,7 +16,7 @@ python server.py
 
 Open [YardDispatch](http://127.0.0.1:8070/). Manual entry and planning use Python's standard library. For AI intake, start Ollama with `llama3.2:3b` available. Set `YARD_DISPATCH_MODEL` to use another installed model, or `YARD_DISPATCH_PORT` to change the application port.
 
-## Interview walkthrough
+## Sample dispatch scenarios
 
 1. **Standard day.** Both trucks are available and all six orders fit. Hover over a trip to see load, arrival, and return times.
 2. **Truck breakdown.** Truck A is unavailable. The planner assigns three orders to Truck B and flags three loads that exceed its capacity.
@@ -37,4 +37,4 @@ Run the checks with `python -m unittest -v`. They cover the demo outcomes, loadi
 
 One simulated shift, fixed travel estimates, two trucks, one load per order, and up to eight orders. Edits live in the browser session. The planner has no live traffic feed, no fleet or order-system integration, and no process for cancelling or moving dispatches already underway. The capacity number is a demo input in pallets.
 
-Developed with AI assistance as a local portfolio prototype. The planner uses Python’s standard library, and optional order intake uses Ollama.
+The planner uses Python’s standard library. Optional order intake uses Ollama.
