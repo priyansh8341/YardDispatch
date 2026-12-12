@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YardDispatch</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span>YardDispatch</div>
+      <span class="tag">Demo data</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Precast concrete delivery</p>
+        <h1>Dispatch planner</h1>
+        <p class="intro">Schedule orders against truck capacity and site arrival windows. See what changes when a truck goes offline or an urgent order comes in.</p>
+      </div>
+      <div class="hero-note"><strong>07:00–17:00</strong><span>Day shift · Dubai time</span></div>
+    </div>
+    <section class="scenario" aria-label="Demo scenarios">
+      <div class="scenario-buttons">
+        <button type="button" data-scene="standard" aria-pressed="true">Standard day</button>
+        <button type="button" data-scene="breakdown" aria-pressed="false">Truck breakdown</button>
+        <button type="button" data-scene="urgent" aria-pressed="false">Urgent request</button>
+      </div>
+      <div id="fleet" class="fleet" aria-label="Truck availability"></div>
+    </section>
+    <p id="notice" class="notice" role="status"></p>
+    <div id="metrics" class="metrics" aria-label="Dispatch totals"></div>
+    <div class="board">
+      <section class="panel timeline">
+        <header class="panel-header">
+          <div><h2>Truck schedule</h2><p>One loading bay · 30-minute intervals</p></div>
+          <button type="button" id="export" class="button secondary" disabled>Export CSV</button>
+        </header>
+        <div class="timeline-scroll" tabindex="0" role="region" aria-label="Truck timeline">
+          <div id="lanes" class="lanes"></div>
+        </div>
+        <p class="legend"><span><i class="key kept"></i>Kept</span><span><i class="key moved"></i>Moved</span><span><i class="key added"></i>New</span><span>Compared with the standard day</span></p>
+      </section>
+      <section class="panel exceptions">
+        <header class="panel-header"><div><h2>Needs attention</h2><p>Orders outside the current plan</p></div></header>
+        <div id="exceptions" class="exception-list"></div>
+      </section>
+      <section class="panel manifest">
+        <header class="panel-header">
+          <div><h2>Delivery orders</h2><p>Edit the site window, load size, or priority to replan.</p></div>
+          <button type="button" class="button primary" id="new-order">Add order</button>
+        </header>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Order and site</th><th scope="col">Pallets</th><th scope="col">Arrival window</th><th scope="col">Plan</th><th scope="col"><span class="visually-hidden">Edit</span></th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel intake">
+        <header class="panel-header"><div><h2>AI order intake</h2><p>Paste a delivery message and review the suggested fields before adding the order.</p></div></header>
+        <div class="intake-body">
+          <label class="visually-hidden" for="message">Delivery message</label>
+          <textarea id="message" rows="5" maxlength="1500" placeholder="Paste a delivery request"></textarea>
+          <div class="intake-actions">
+            <button type="button" id="example" class="button secondary">Use example</button>
+            <button type="button" id="draft" class="button primary">Extract details</button>
+          </div>
+          <p id="ai-status" role="status" class="ai-status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="order-form">
+      <div class="dialog-header"><h2 id="editor-title">Add delivery order</h2><button class="button secondary" type="button" id="cancel-order">Cancel</button></div>
+      <p id="draft-note" class="dialog-note"></p>
+      <div class="fields">
+        <label>Order ID<input name="code" maxlength="12" required></label>
+        <label>Site<input name="site" maxlength="60" required></label>
+        <label>Pallets<input name="pallets" type="number" min="1" max="100" required></label>
+        <label>Priority<select name="priority" required><option value="">Select</option><option value="standard">Standard</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+        <label>Earliest arrival<input name="earliest" type="time" min="07:00" max="17:00" step="1800" required></label>
+        <label>Latest arrival<input name="latest" type="time" min="07:00" max="17:00" step="1800" required></label>
+        <label>One-way drive<select name="travelMinutes" required><option value="">Select</option><option value="30">30 min</option><option value="60">60 min</option><option value="90">90 min</option></select></label>
+      </div>
+      <p id="editor-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="remove-order" class="button remove" hidden>Remove order</button><button type="submit" class="button primary">Save and replan</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
